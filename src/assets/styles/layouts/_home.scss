@@ -1,60 +1,205 @@
 @use "../variables";
+@use "../tools/functions" as fn;
+@use "../tools/mixins" as mx;
 
-* {
-  box-sizing: border-box;
-}
+@layer layouts {
+  .home {
+    display: flex;
+    align-items: center;
+    padding-block: fn.to-rem(32) fn.to-rem(48);
 
-body {
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
-  margin: 0;
-  padding: 2rem;
-  font-family: variables.$font-family-sans-serif;
-  font-size: 16px;
-  line-height: 24px;
-  background-color: variables.$uoc-bg;
-  color: variables.$uoc-corporate;
-}
-
-.uoc-container {
-  max-width: 800px;
-  margin: auto;
-  padding: 2rem;
-  border-radius: 2rem;
-  text-align: center;
-  background-color: #fff;
-  box-shadow:
-    0 4px 6px -1px rgba(0, 0, 0, 0.1),
-    0 2px 4px -1px rgba(0, 0, 0, 0.06);
-}
-
-.uoc-logo {
-  display: block;
-  margin-left: auto;
-  margin-right: auto;
-  margin-bottom: 1.5rem;
-  max-width: 200px;
-  height: auto;
-
-  @media (min-width: variables.$mqMinWidth) {
-    max-width: none;
+    &__container {
+      inline-size: 100%;
+      container: poster / inline-size;
+    }
   }
-}
 
-.uoc-title {
-  font-family: variables.$font-family-serif;
-  font-size: 24px;
-  font-weight: 700;
-  color: variables.$uoc-corporate;
+  .poster {
+    max-inline-size: fn.to-rem(1152);
+    padding-inline: fn.to-rem(16);
+    margin-inline: auto;
+    text-align: center;
 
-  @media (min-width: variables.$mqMinWidth) {
-    font-size: 36px;
+    &__edition {
+      margin-block-end: fn.to-rem(8);
+      font-weight: 700;
+      color: variables.$color-cobalt;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    &__title {
+      margin-block-end: fn.to-rem(24);
+      font-size: clamp(2.5rem, 12cqi, 6rem);
+      font-weight: 700;
+      line-height: 1;
+      color: variables.$color-cobalt;
+    }
+
+    &__accent {
+      font-style: italic;
+      background: linear-gradient(
+        transparent 65%,
+        variables.$color-persimmon 65% 92%,
+        transparent 92%
+      );
+    }
+
+    &__figure {
+      margin: 0 0 fn.to-rem(24);
+      mix-blend-mode: multiply;
+    }
+
+    &__image {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+    }
+
+    &__tagline {
+      margin-block-end: fn.to-rem(24);
+      font-family: variables.$font-family-serif;
+      font-size: fn.to-rem(24);
+      font-style: italic;
+      line-height: 1.35;
+    }
+
+    &__details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: fn.to-rem(16) fn.to-rem(40);
+      justify-content: center;
+      padding-block-start: fn.to-rem(16);
+      margin-block-end: fn.to-rem(32);
+      border-block-start: 2px solid variables.$color-cobalt;
+    }
+
+    &__label {
+      font-size: fn.to-rem(12);
+      font-weight: 700;
+      color: variables.$color-cobalt;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+
+      .fa-solid {
+        margin-inline-end: 0.35rem;
+      }
+    }
+
+    &__value {
+      margin: 0;
+      font-size: fn.to-rem(18);
+      font-weight: 700;
+    }
+
+    &__contest {
+      padding: fn.to-rem(20) fn.to-rem(24);
+      margin-block-end: fn.to-rem(24);
+      color: variables.$color-parchment;
+      text-align: start;
+      background-color: variables.$color-ink;
+      border-inline-start: fn.to-rem(8) solid variables.$color-persimmon;
+      border-radius: fn.to-rem(8);
+    }
+
+    &__contest-title {
+      margin-block-end: fn.to-rem(8);
+      font-size: fn.to-rem(24);
+    }
+
+    &__contest-text {
+      margin: 0;
+    }
+
+    &__links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: fn.to-rem(16) fn.to-rem(32);
+      align-items: center;
+      justify-content: center;
+    }
+
+    &__link {
+      font-weight: 700;
+      color: variables.$color-ink;
+      text-decoration: underline;
+
+      @include mx.accent-underline(0.2em, 0.3em);
+
+      &:hover,
+      &:focus-visible {
+        color: variables.$color-cobalt;
+      }
+    }
+
+    @supports (display: grid) {
+      display: grid;
+      gap: 0 fn.to-rem(24);
+      text-align: start;
+
+      &__figure {
+        margin: 0 0 fn.to-rem(16);
+      }
+
+      &__details,
+      &__links {
+        justify-content: flex-start;
+      }
+
+      @container poster (min-width: 48rem) {
+        grid-template-columns: repeat(12, 1fr);
+        align-items: start;
+        padding-inline: fn.to-rem(32);
+
+        &__edition {
+          grid-area: 1 / 1 / 2 / 6;
+        }
+
+        &__title {
+          z-index: 1;
+          grid-area: 2 / 1 / 4 / 9;
+          align-self: center;
+          font-size: clamp(2.5rem, 8cqi, 6rem);
+        }
+
+        &__figure {
+          position: relative;
+          grid-area: 1 / 6 / 6 / 13;
+          align-self: stretch;
+          min-block-size: fn.to-rem(448);
+          margin: 0;
+        }
+
+        &__image {
+          position: absolute;
+          inset: 0;
+          block-size: 100%;
+          object-fit: cover;
+        }
+
+        &__tagline {
+          grid-area: 4 / 1 / 5 / 6;
+          align-self: end;
+          margin-block-end: fn.to-rem(20);
+        }
+
+        &__details {
+          grid-area: 5 / 1 / 6 / 6;
+          align-self: start;
+          margin-block-end: 0;
+        }
+
+        &__contest {
+          grid-area: 6 / 1 / 7 / 8;
+          margin-block: fn.to-rem(24) 0;
+        }
+
+        &__links {
+          grid-area: 6 / 8 / 7 / 13;
+          align-self: center;
+          margin-block-start: fn.to-rem(24);
+        }
+      }
+    }
   }
-}
-
-.uoc-footer {
-  margin-top: 1.5rem;
-  font-size: 0.75rem;
-  text-align: center;
 }

@@ -1,7 +1,22 @@
-/**
- * Import any npm dependencies in this file
- * see commented examples below
- */
+@use "sass:meta";
+@use "variables";
+@layer bootstrap, vendor, generic, elements, objects, components, layouts, utilities;
 
-// @import "some-node-module";
-// @import "@some-company/some-node-module";
+@layer bootstrap {
+  @include meta.load-css(
+    "bootstrap/scss/bootstrap",
+    $with: (
+      "primary": variables.$color-cobalt,
+      "secondary": variables.$color-persimmon,
+      "body-bg": variables.$color-parchment,
+      "body-color": variables.$color-ink,
+      "link-color": variables.$color-cobalt,
+      "headings-font-family": variables.$font-family-serif,
+      "border-radius": 0.5rem
+    )
+  );
+}
+
+@layer vendor {
+  @include meta.load-css("@splidejs/splide/dist/css/splide-core.min.css");
+}

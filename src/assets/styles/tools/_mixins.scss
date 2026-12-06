@@ -1,0 +1,14 @@
+@use "../variables";
+@use "functions" as fn;
+
+@mixin accent-underline($thickness: 0.15em, $offset: 0.2em) {
+  text-decoration-thickness: $thickness;
+  text-decoration-color: variables.$color-persimmon;
+  text-underline-offset: $offset;
+}
+
+@mixin focus-ring($color, $offset: fn.to-rem(2)) {
+  outline: 3px solid $color;
+  outline-offset: $offset;
+  box-shadow: none;
+}

@@ -1,0 +1,12 @@
+@use "../variables";
+@use "../tools/functions" as fn;
+
+@layer components {
+  .footer {
+    padding: fn.to-rem(24) fn.to-rem(16);
+    font-size: fn.to-rem(14);
+    color: variables.$color-parchment;
+    text-align: center;
+    background-color: variables.$color-ink;
+  }
+}

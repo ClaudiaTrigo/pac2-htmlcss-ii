@@ -1,0 +1,47 @@
+@use "../variables";
+@use "../tools/functions" as fn;
+
+@layer components {
+  .page-header {
+    max-inline-size: fn.to-rem(672);
+    margin-block-end: fn.to-rem(48);
+
+    &__eyebrow {
+      margin-block-end: fn.to-rem(4);
+      font-size: fn.to-rem(14);
+      font-weight: 700;
+      color: variables.$color-cobalt;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    &__title {
+      margin-block-end: fn.to-rem(16);
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1;
+      color: variables.$color-cobalt;
+
+      &::after {
+        display: block;
+        inline-size: fn.to-rem(80);
+        block-size: 0.4rem;
+        margin-block-start: fn.to-rem(12);
+        content: "";
+        background-color: variables.$color-persimmon;
+      }
+    }
+
+    &__lead {
+      font-family: variables.$font-family-serif;
+      font-size: fn.to-rem(20);
+      font-style: italic;
+    }
+
+    &__meta {
+      margin-block-end: fn.to-rem(16);
+      font-size: fn.to-rem(14);
+      color: variables.$color-cobalt;
+    }
+  }
+}

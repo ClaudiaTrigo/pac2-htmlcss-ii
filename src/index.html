@@ -1,34 +1,86 @@
 <!doctype html>
 
-<html>
+<html lang="ca">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Jornades Literàries: xerrades, tallers d’escriptura i un concurs de relat breu a la Biblioteca Municipal, del 14 al 16 de maig de 2027." />
+    <meta name="theme-color" content="#435a86" />
+    <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
     <link rel="stylesheet" type="text/css" href="./assets/styles/main.scss" />
     <!-- do not remove this line! -->
-    <title>UOC Boilerplate</title>
+    <title>Inici | Jornades Literàries</title>
   </head>
-  <body>
-    <div class="uoc-container">
-      <picture>
-        <source
-          srcset="./assets/images/logo.png?as=webp&width=350"
-          type="image/webp"
-        />
-        <img
-          src="./assets/images/logo.png?width=350"
-          alt="Universitat Oberta de Catalunya"
-          class="uoc-logo"
-        />
-      </picture>
-      <h1 class="uoc-title">Hello, UOC!</h1>
-      <p>
-        This is a starter template for the Advanced HTML and CSS Tools courses
-        from the Master's Program in Multimedia Applications and the Master's
-        Program in Web App and Website Development at the Universitat Oberta de
-        Catalunya.
-      </p>
-    </div>
+  <body class="page" data-page="home">
+    <include src="./views/header.html"></include>
+    <main class="page__main home">
+      <div class="home__container">
+        <article class="poster">
+          <p class="poster__edition">1a edició &middot; 2027</p>
+
+          <h1 class="poster__title">
+            Jornades <span class="poster__accent">Literàries</span>
+          </h1>
+
+          <figure class="poster__figure" data-aos="fade-in">
+            <picture>
+              <source
+                srcset="./assets/images/portada.jpg?as=webp&width=736"
+                type="image/webp"
+              />
+              <img
+                class="poster__image"
+                src="./assets/images/portada.jpg"
+                width="736"
+                height="533"
+                alt="Il·lustració d'una dona asseguda llegint, envoltada de traços vermells"
+              />
+            </picture>
+          </figure>
+
+          <p class="poster__tagline" data-aos="fade-up">
+            Xerrades, tallers d&rsquo;escriptura i un concurs de relat breu.
+            Tres dies per celebrar les paraules.
+          </p>
+
+          <dl class="poster__details" data-aos="fade-up">
+            <div class="poster__detail">
+              <dt class="poster__label">
+                <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+                Quan
+              </dt>
+              <dd class="poster__value">14 &ndash; 16 de maig de 2027</dd>
+            </div>
+            <div class="poster__detail">
+              <dt class="poster__label">
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                On
+              </dt>
+              <dd class="poster__value">Biblioteca Municipal</dd>
+            </div>
+          </dl>
+
+          <section class="poster__contest" data-aos="fade-up">
+            <h2 class="poster__contest-title">Concurs de relat breu</h2>
+            <p class="poster__contest-text">
+              Envia el teu text, de fins a 3.000 paraules, abans del 30
+              d&rsquo;abril.
+            </p>
+          </section>
+
+          <nav class="poster__links" aria-label="Enllaços principals">
+            <a class="btn btn-primary rounded-pill px-4" href="./ponents.html">
+              Coneix els ponents
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a class="poster__link" href="./contacte.html">
+              Participa al concurs
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </nav>
+        </article>
+      </div>
+    </main>
     <include src="./views/footer.html"></include>
     <script type="module" src="./assets/scripts/main.js"></script>
     <!-- do not remove this line! -->

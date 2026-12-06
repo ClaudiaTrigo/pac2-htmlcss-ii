@@ -1,12 +1,20 @@
-@use "sass:color";
+@use "tools/functions" as fn;
 
+$color-cobalt: #435a86;
+$color-persimmon: #d66f45;
+$color-parchment: #e2d5bb;
+$color-ink: #1c2640;
+$color-parchment-light: fn.tint($color-parchment, 55%);
 $font-family-sans-serif:
-  -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
-  Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  system-ui,
+  -apple-system,
+  "Segoe UI",
+  "Roboto",
+  "Helvetica Neue",
+  "Arial",
+  sans-serif,
+  "Apple Color Emoji",
+  "Segoe UI Emoji",
+  "Segoe UI Symbol";
 $font-family-serif: "Georgia", "Times New Roman", serif;
-
-$uoc-corporate: #000078;
-$uoc-masterbrand: #73edff;
-$uoc-bg: color.scale($uoc-masterbrand, $lightness: 70%);
-
-$mqMinWidth: 420px;
+$mq-min-width: 420px;

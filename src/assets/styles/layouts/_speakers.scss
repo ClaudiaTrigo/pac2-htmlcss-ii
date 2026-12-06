@@ -1,0 +1,106 @@
+@use "../variables";
+@use "../tools/functions" as fn;
+
+@layer layouts {
+  .speakers {
+    padding-block: fn.to-rem(48) fn.to-rem(64);
+
+    &__container {
+      max-inline-size: fn.to-rem(1152);
+      padding-inline: fn.to-rem(16);
+      margin-inline: auto;
+      container: speakers / inline-size;
+    }
+
+    &__list {
+      --speakers-gap: #{fn.to-rem(24)};
+
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--speakers-gap);
+      justify-content: center;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    &__item {
+      display: flex;
+      flex: 1 1 100%;
+
+      @container speakers (min-width: 36rem) {
+        flex: 0 1 calc((100% - var(--speakers-gap)) / 2 - 0.5px);
+      }
+
+      @container speakers (min-width: 58rem) {
+        flex: 0 1 calc((100% - 2 * var(--speakers-gap)) / 3 - 0.5px);
+      }
+    }
+  }
+
+  .speaker {
+    --bs-card-bg: #{variables.$color-parchment-light};
+    --bs-card-border-color: #{variables.$color-cobalt};
+    --bs-card-border-width: 2px;
+
+    flex: 1;
+    overflow: hidden;
+    transition: translate 0.2s ease;
+
+    &:hover {
+      translate: 0 -0.25rem;
+
+      .speaker__photo {
+        filter: none;
+      }
+    }
+
+    &__photo {
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: top;
+      filter: grayscale(1) contrast(1.05);
+      transition: filter 0.3s ease;
+    }
+
+    &__body {
+      display: flex;
+      flex-direction: column;
+      gap: fn.to-rem(8);
+      align-items: flex-start;
+    }
+
+    &__name {
+      margin: 0;
+      font-size: fn.to-rem(28);
+      color: variables.$color-cobalt;
+    }
+
+    &__bio {
+      flex: 1;
+      margin: 0;
+    }
+
+    &__when {
+      margin: 0;
+      font-weight: 700;
+
+      .fa-solid {
+        margin-inline-end: 0.35rem;
+        color: variables.$color-cobalt;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+
+      &__photo {
+        transition: none;
+      }
+
+      &:hover {
+        translate: none;
+      }
+    }
+  }
+}

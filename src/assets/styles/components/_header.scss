@@ -1,0 +1,50 @@
+@use "../variables";
+@use "../tools/functions" as fn;
+
+$pages: (
+  "home": "index.html",
+  "speakers": "ponents.html",
+  "article": "article.html",
+  "contact": "contacte.html",
+);
+
+@layer components {
+  .header {
+    background-color: variables.$color-cobalt;
+    border-block-end: 4px solid variables.$color-persimmon;
+
+    .navbar-brand {
+      font-family: variables.$font-family-serif;
+      font-size: fn.to-rem(24);
+      font-style: italic;
+      font-weight: 700;
+      color: variables.$color-parchment;
+    }
+
+    .nav-link {
+      padding-block: fn.to-rem(8);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: variables.$color-parchment;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      border-block-end: 3px solid transparent;
+
+      &:hover,
+      &:focus-visible {
+        color: variables.$color-parchment;
+        border-color: variables.$color-persimmon;
+      }
+
+      @media (width >= 992px) {
+        margin-inline-start: fn.to-rem(20);
+      }
+    }
+  }
+
+  @each $page, $file in $pages {
+    body[data-page="#{$page}"] .header .nav-link[href$="#{$file}"] {
+      border-color: variables.$color-persimmon;
+    }
+  }
+}

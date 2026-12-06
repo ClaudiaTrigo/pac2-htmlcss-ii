@@ -1,0 +1,256 @@
+<!doctype html>
+
+<html lang="ca">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Contacta amb l’organització de les Jornades Literàries: inscripcions, dubtes sobre el concurs i propostes d’activitats." />
+    <meta name="theme-color" content="#435a86" />
+    <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+    <link rel="stylesheet" type="text/css" href="./assets/styles/main.scss" />
+    <!-- do not remove this line! -->
+    <title>Contacte | Jornades Literàries</title>
+  </head>
+  <body class="page" data-page="contact">
+    <include src="./views/header.html"></include>
+    <main class="page__main contact">
+      <div class="contact__container">
+        <header class="page-header">
+          <p class="page-header__eyebrow">Contacte</p>
+          <h1 class="page-header__title">Parlem?</h1>
+          <p class="page-header__lead">
+            Inscripcions, dubtes sobre el concurs o propostes d&rsquo;activitats:
+            escriu-nos i et respondrem en un màxim de 48 hores.
+          </p>
+        </header>
+
+        <div class="contact__layout">
+          <form
+            class="contact-form"
+            name="contacte"
+            method="POST"
+            action="/gracies.html"
+            data-netlify="true"
+            data-netlify-honeypot="bot-field"
+            data-aos="fade-up"
+          >
+            <input type="hidden" name="form-name" value="contacte" />
+            <p hidden>
+              <label>No omplis això: <input name="bot-field" /></label>
+            </p>
+
+            <div class="contact-form__row">
+              <div class="contact-form__field">
+                <label class="contact-form__label" for="nom">Nom</label>
+                <input
+                  class="form-control contact-form__control"
+                  type="text"
+                  id="nom"
+                  name="nom"
+                  autocomplete="name"
+                  required
+                />
+                <p class="contact-form__hint">Cal que ens diguis com et dius.</p>
+              </div>
+              <div class="contact-form__field">
+                <label class="contact-form__label" for="email">Correu electrònic</label>
+                <input
+                  class="form-control contact-form__control"
+                  type="email"
+                  id="email"
+                  name="email"
+                  autocomplete="email"
+                  required
+                />
+                <p class="contact-form__hint">Introdueix un correu vàlid.</p>
+              </div>
+            </div>
+
+            <div class="contact-form__field">
+              <label class="contact-form__label" for="motiu">Motiu</label>
+              <select
+                class="form-select contact-form__control"
+                id="motiu"
+                name="motiu"
+                required
+              >
+                <option value="" selected disabled>Tria una opció</option>
+                <option value="inscripcio">Inscripció a les jornades</option>
+                <option value="taller">Inscripció a un taller</option>
+                <option value="concurs">Concurs de relat breu</option>
+                <option value="altres">Altres</option>
+              </select>
+              <p class="contact-form__hint">Tria el motiu de la teva consulta.</p>
+            </div>
+
+            <fieldset class="contact-form__workshops">
+              <legend class="contact-form__label">Quin taller t&rsquo;interessa?</legend>
+              <div class="form-check">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="taller"
+                  id="taller-1"
+                  value="dissabte-10"
+                />
+                <label class="form-check-label" for="taller-1">
+                  Dissabte 15 &middot; 10:00
+                </label>
+              </div>
+              <div class="form-check">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="taller"
+                  id="taller-2"
+                  value="dissabte-16"
+                />
+                <label class="form-check-label" for="taller-2">
+                  Dissabte 15 &middot; 16:00
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="contact-form__field">
+              <label class="contact-form__label" for="missatge">Missatge</label>
+              <textarea
+                class="form-control contact-form__control contact-form__textarea"
+                id="missatge"
+                name="missatge"
+                minlength="10"
+                required
+              ></textarea>
+              <p class="contact-form__hint">Escriu almenys 10 caràcters.</p>
+            </div>
+
+            <div class="form-check contact-form__consent">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="consentiment"
+                name="consentiment"
+                required
+              />
+              <label class="form-check-label" for="consentiment">
+                Accepto que les meves dades es facin servir només per respondre
+                aquesta consulta.
+              </label>
+            </div>
+
+            <button class="btn btn-primary btn-lg contact-form__submit" type="submit">
+              Envia el missatge
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+            </button>
+          </form>
+
+          <aside class="contact__aside" aria-labelledby="aside-title" data-aos="fade-up">
+            <h2 class="contact__aside-title" id="aside-title">Altres vies</h2>
+            <ul class="contact-info">
+              <li class="contact-info__item">
+                <span class="contact-info__icon"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
+                <div>
+                  <span class="contact-info__label">Correu</span>
+                  <a href="mailto:jornades@exemple.cat">jornades@exemple.cat</a>
+                </div>
+              </li>
+              <li class="contact-info__item">
+                <span class="contact-info__icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+                <div>
+                  <span class="contact-info__label">Telèfon</span>
+                  900 000 000
+                </div>
+              </li>
+              <li class="contact-info__item">
+                <span class="contact-info__icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
+                <div>
+                  <span class="contact-info__label">On som</span>
+                  Biblioteca Municipal
+                </div>
+              </li>
+              <li class="contact-info__item">
+                <span class="contact-info__icon"><i class="fa-solid fa-clock" aria-hidden="true"></i></span>
+                <div>
+                  <span class="contact-info__label">Atenció</span>
+                  Dilluns a divendres, de 10:00 a 14:00
+                </div>
+              </li>
+            </ul>
+          </aside>
+        </div>
+
+        <section class="gallery" aria-labelledby="gallery-title">
+          <h2 class="gallery__title" id="gallery-title">L&rsquo;ambient de les jornades</h2>
+          <div class="splide gallery__splide" aria-label="Fotografies de l'ambient de les jornades">
+            <div class="splide__track">
+              <ul class="splide__list gallery__list">
+                <li class="splide__slide">
+                  <figure class="gallery__figure">
+                    <picture>
+                      <source srcset="./assets/images/jornada1.jpg?as=webp&width=612" type="image/webp" />
+                      <img
+                        class="gallery__image"
+                        src="./assets/images/jornada1.jpg"
+                        width="612"
+                        height="410"
+                        alt="Públic escoltant una xerrada en una llibreria plena de prestatgeries"
+                        loading="lazy"
+                      />
+                    </picture>
+                  </figure>
+                </li>
+                <li class="splide__slide">
+                  <figure class="gallery__figure">
+                    <picture>
+                      <source srcset="./assets/images/jornada_2.jpg?as=webp&width=640" type="image/webp" />
+                      <img
+                        class="gallery__image"
+                        src="./assets/images/jornada_2.jpg?width=640"
+                        width="640"
+                        height="788"
+                        alt="Dues ponents conversen davant d'un públic assegut en una sala envoltada de llibres"
+                        loading="lazy"
+                      />
+                    </picture>
+                  </figure>
+                </li>
+                <li class="splide__slide">
+                  <figure class="gallery__figure">
+                    <picture>
+                      <source srcset="./assets/images/jornada_3.jpg?as=webp&width=640" type="image/webp" />
+                      <img
+                        class="gallery__image"
+                        src="./assets/images/jornada_3.jpg?width=640"
+                        width="640"
+                        height="963"
+                        alt="Una mà agafa un llibre d'un prestatge d'una biblioteca"
+                        loading="lazy"
+                      />
+                    </picture>
+                  </figure>
+                </li>
+                <li class="splide__slide">
+                  <figure class="gallery__figure">
+                    <picture>
+                      <source srcset="./assets/images/jornada_4.jpg?as=webp&width=640" type="image/webp" />
+                      <img
+                        class="gallery__image"
+                        src="./assets/images/jornada_4.jpg?width=640"
+                        width="640"
+                        height="1138"
+                        alt="Una persona, d'esquena, estira el braç cap a un llibre d'una gran prestatgeria de fusta"
+                        loading="lazy"
+                      />
+                    </picture>
+                  </figure>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <include src="./views/footer.html"></include>
+    <script type="module" src="./assets/scripts/main.js"></script>
+    <!-- do not remove this line! -->
+  </body>
+</html>
