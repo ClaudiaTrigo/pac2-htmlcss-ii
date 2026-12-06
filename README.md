@@ -2,21 +2,30 @@
 
 Lloc web de quatre pàgines per a unes jornades i un concurs literari (xerrades,
 tallers d'escriptura i un concurs de relat breu). Desenvolupat per a la PAC 2 de
-l'assignatura *Eines HTML i CSS II* (Màster en Desenvolupament de Llocs i
+l'assignatura _Eines HTML i CSS II_ (Màster en Desenvolupament de Llocs i
 Aplicacions Web, UOC), partint d'[UOC Boilerplate](https://github.com/uoc-advanced-html-css/uoc-boilerplate) 3.14.0.
 
 > Tot el contingut (dates, textos, dades de contacte, programa) és fictici i
-> serveix només com a exemple.
+> serveix només com a exemple. Els noms d'autors i les seves fotografies es
+> fan servir únicament amb finalitat acadèmica, sense cap vincle amb les
+> persones reals.
+
+## Enllaços
+
+- Repositori: <https://github.com/ClaudiaTrigo/pac2-htmlcss-ii>
+- Lloc publicat (Netlify): <https://jornadesliteraries.netlify.app/>
+
+Autoria: Claudia Trigo.
 
 ## Pàgines
 
-| Pàgina | Fitxer | Tècnica principal |
-|---|---|---|
-| Portada | `src/index.html` | Pòster amb CSS Grid, amb versió alternativa amb `@supports` |
-| Ponents | `src/ponents.html` | Retícula amb flex (sense `.row`/`.col-*`) |
-| Les jornades | `src/article.html` | Article amb `:has()`, `:is()` i `:where()` |
-| Contacte | `src/contacte.html` | Formulari (Netlify Forms), noves unitats i colors, carrusel |
-| Gràcies | `src/gracies.html` | Confirmació d'enviament (no és una de les 4 pàgines) |
+| Pàgina       | Fitxer              | Tècnica principal                                           |
+| ------------ | ------------------- | ----------------------------------------------------------- |
+| Portada      | `src/index.html`    | Pòster amb CSS Grid, amb versió alternativa amb `@supports` |
+| Ponents      | `src/ponents.html`  | Retícula amb flex (sense `.row`/`.col-*`)                   |
+| Les jornades | `src/article.html`  | Article amb `:has()`, `:is()` i `:where()`                  |
+| Contacte     | `src/contacte.html` | Formulari (Netlify Forms), noves unitats i colors, carrusel |
+| Gràcies      | `src/gracies.html`  | Confirmació d'enviament (no és una de les 4 pàgines)        |
 
 ## Requisits i ordres
 
@@ -48,6 +57,9 @@ src/assets/styles/
 └── layouts/           una parcial per pàgina
 ```
 
+El JavaScript és a `src/assets/scripts/`: `main.js` (Bootstrap, AOS, Splide) i
+`form-messages.js` (missatges de validació del formulari en català).
+
 Ordre de les capes (l'última guanya):
 `bootstrap, vendor, generic, elements, objects, components, layouts, utilities`.
 
@@ -56,6 +68,12 @@ Ordre de les capes (l'última guanya):
 - **Bootstrap 5** (Sass personalitzat via `meta.load-css`): navbar, botons, card, badge, list-group i formularis.
 - **Font Awesome** (icones), **Splide** (carrusel només en mòbil) i **AOS** (animacions en fer scroll).
 - **Stylelint** amb `stylelint-config-standard-scss` i `stylelint-config-recess-order`, els plugins `stylelint-declaration-strict-value` (colors sempre des de variables) i `stylelint-high-performance-animation`, i regles pròpies (BEM per a classes, kebab-case per a variables).
+
+## Enfocament
+
+Disseny _mobile first_: els estils base són d'una sola columna i s'amplien amb
+`min-width` i _container queries_. El persimmon, que no té prou contrast sobre
+el parchment, només s'usa com a element decoratiu.
 
 ## Desplegament
 
